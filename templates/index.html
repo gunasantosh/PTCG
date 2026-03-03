@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>AI Performance Test Generator</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+  <!-- Load once, with defer -->
+  <script src="{{ url_for('static', filename='main.js') }}" defer></script>
+</head>
+<body>
+
+  <!-- Toast container -->
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+  <!-- Loading overlay -->
+  <div id="loadingOverlay" class="overlay hidden" aria-hidden="true">
+    <div class="loader">
+      <div class="spinner"></div>
+      <div class="loading-text">Generating your script…</div>
+    </div>
+  </div>
+
+  <div class="container">
+    <header class="header">
+      <div class="header-content">
+        <div class="title-group">
+          <h1>AI Performance Test Generator</h1>
+          <p class="subtitle">Turn natural-language prompts into ready-to-run performance test scripts.</p>
+        </div>
+        <button id="newSessionBtn" class="btn secondary">
+          <span>+ New Session</span>
+        </button>
+      </div>
+    </header>
+
+    <section class="card">
+      <div class="field">
+        <label for="nlPrompt" class="label">Natural Language Prompt</label>
+        <textarea id="nlPrompt" class="textarea" rows="8" placeholder="Describe your performance test...&#10;Example: Generate a JMeter test for a login API (POST /auth/login) with 500 VUs for 10 minutes, ramp-up 2 mins, think time 1s–3s, capture response time p95 and error rates."></textarea>
+      </div>
+
+      <div class="field">
+        <span class="label">Select Tool</span>
+        <div class="radio-group">
+          <label class="radio">
+            <input type="radio" name="tool" value="jmeter" checked />
+            <span>JMeter</span>
+          </label>
+          <label class="radio">
+            <input type="radio" name="tool" value="k6" />
+            <span>k6</span>
+          </label>
+          <label class="radio">
+            <input type="radio" name="tool" value="loadrunner" />
+            <span>LoadRunner</span>
+          </label>
+        </div>
+      </div>
+
+      <div class="actions">
+        <button id="generateBtn" class="btn primary">
+          <span class="btn-label">Generate Script</span>
+        </button>
+      </div>
+    </section>
+
+    <section id="resultSection" class="card hidden">
+      <div class="result-header">
+        <h2>Generation Result</h2>
+        <button id="downloadBtn" class="btn primary">
+          <span>Download Script</span>
+        </button>
+      </div>
+
+      <details class="summary-box" open>
+        <summary class="label" style="cursor: pointer; margin-bottom: 0.5rem;">Generation Summary</summary>
+        <p id="summary" style="margin: 0; line-height: 1.6;"></p>
+      </details>
+
+      <div class="code-viewer">
+        <div class="code-header">
+          <span id="filenameDisplay">script.ext</span>
+          <button class="btn secondary" style="padding: 0.25rem 0.5rem; font-size: 0.75rem;" onclick="navigator.clipboard.writeText(document.getElementById('codeContent').textContent)">Copy</button>
+        </div>
+        <pre id="codeContent" class="pre"></pre>
+      </div>
+    </section>
+
+    <section id="errorSection" class="card hidden error-card" aria-live="assertive">
+      <h2>Error</h2>
+      <pre id="errorMessage" class="pre"></pre>
+    </section>
+  </div>
+</body>
+</html>

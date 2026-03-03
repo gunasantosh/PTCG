@@ -1,0 +1,2 @@
+tool_adaptation: execution_model='thread_group' scheduling_strategy='concurrent_users' correlation_strategy='xpath_extraction' data_parameterization_strategy='csv_datasource'
+

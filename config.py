@@ -1,0 +1,3 @@
+class AppConfig:
+    DEBUG = True
+ 
